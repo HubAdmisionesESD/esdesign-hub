@@ -148,7 +148,7 @@ tr.fin td,tr.ins td{background:var(--sh);font-weight:700}
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b data-i="hFx">Cambio de moneda</b><button type="button" id="rmfx" data-i="rmFx">× Quitar</button></div>
         <div style="display:grid;gap:10px">
     <div><label data-i="lPais">País</label><select id="pais"></select></div>
-    <div><label data-i="lMon">Moneda local (se rellena con el país)</label><input id="mon" list="mons" value="MXN"><datalist id="mons"><option value="COP"><option value="MXN"><option value="PEN"><option value="USD"><option value="ARS"><option value="CLP"><option value="BOB"><option value="UYU"><option value="CRC"><option value="GTQ"><option value="DOP"><option value="BRL"><option value="HNL"><option value="NIO"><option value="PYG"><option value="EUR"></datalist></div>
+    <div><label data-i="lMon">Moneda local (se rellena con el país)</label><input id="mon" list="mons" value="MXN"><datalist id="mons"><option value="COP"><option value="MXN"><option value="PEN"><option value="USD"><option value="ARS"><option value="CLP"><option value="BOB"><option value="UYU"><option value="CRC"><option value="GTQ"><option value="DOP"><option value="BRL"><option value="HNL"><option value="NIO"><option value="PYG"><option value="GBP"><option value="EUR"></datalist></div>
     <div><label data-i="lTasa">Tasa de cambio (1 € = X moneda local)</label><input id="tasa" type="number" step="any"></div>
     <div><label data-i="lFtasa">Fecha de la tasa</label><input id="ftasa" type="date"></div>
     <div><label data-i="lPvpLoc">Valor oficial con la tasa aplicada</label><input id="pvploc" readonly></div>
@@ -379,11 +379,11 @@ $("print").onclick=async function(){
 $("copy").onclick=function(){var b=$("copy");function ok(){b.textContent=T("copied");setTimeout(function(){b.textContent=T("copy")},1500)}
   try{navigator.clipboard.writeText(last).then(ok,function(){})}catch(x){}};
 // Tasas por moneda: r = unidades de moneda local por 1 €; f = fecha AAAA-MM-DD
-var TASAS={};"COP MXN PEN USD ARS CLP BOB UYU CRC GTQ DOP BRL HNL NIO PYG".split(" ").forEach(function(k){TASAS[k]={r:0,f:""}});
-var DEF={USD:[1.0869,"2026-11-30"],MXN:[21.4423,"2026-11-30"],BRL:[6.05,"2026-11-30"],COP:[3809.13,"2026-11-30"],CLP:[1123.57,"2026-11-30"],PEN:[3.7779,"2026-11-30"],ARS:[1747.51,"2026-11-30"],BOB:[12.9137,"2026-11-30"],PYG:[7022.15,"2026-11-30"],GTQ:[8.3115,"2026-11-30"],HNL:[29.2139,"2026-11-30"],DOP:[65.3693,"2026-11-30"],UYU:[44.1883,"2026-11-30"],CRC:[482.1,"2026-11-30"],NIO:[39.9864,"2026-11-30"]};
+var TASAS={};"COP MXN PEN USD ARS CLP BOB UYU CRC GTQ DOP BRL HNL NIO PYG GBP".split(" ").forEach(function(k){TASAS[k]={r:0,f:""}});
+var DEF={GBP:[0.83447,"2026-11-30"],USD:[1.0869,"2026-11-30"],MXN:[21.4423,"2026-11-30"],BRL:[6.05,"2026-11-30"],COP:[3809.13,"2026-11-30"],CLP:[1123.57,"2026-11-30"],PEN:[3.7779,"2026-11-30"],ARS:[1747.51,"2026-11-30"],BOB:[12.9137,"2026-11-30"],PYG:[7022.15,"2026-11-30"],GTQ:[8.3115,"2026-11-30"],HNL:[29.2139,"2026-11-30"],DOP:[65.3693,"2026-11-30"],UYU:[44.1883,"2026-11-30"],CRC:[482.1,"2026-11-30"],NIO:[39.9864,"2026-11-30"]};
 for(var d in DEF)TASAS[d]={r:DEF[d][0],f:DEF[d][1]};
 try{var sv=JSON.parse(localStorage.getItem("tasasESD")||"null");if(sv)for(var k in sv)if(TASAS[k]&&sv[k]&&sv[k].r>0)TASAS[k]=sv[k]}catch(x){}
-var PAISES=[["España","Spain","EUR"],["Chile","Chile","CLP"],["Colombia","Colombia","COP"],["Ecuador","Ecuador","USD"],["México","Mexico","MXN"],["Perú","Peru","PEN"],["Costa Rica","Costa Rica","CRC"],["Guatemala","Guatemala","GTQ"],["Honduras","Honduras","HNL"],["Panamá","Panama","USD"],["Puerto Rico","Puerto Rico","USD"],["República Dominicana","Dominican Republic","DOP"],["Uruguay","Uruguay","UYU"],["El Salvador","El Salvador","USD"],["Nicaragua","Nicaragua","NIO"],["Paraguay","Paraguay","PYG"],["Otro país (escribir moneda)","Other country","" ]];
+var PAISES=[["España","Spain","EUR"],["Chile","Chile","CLP"],["Colombia","Colombia","COP"],["Ecuador","Ecuador","USD"],["México","Mexico","MXN"],["Perú","Peru","PEN"],["Costa Rica","Costa Rica","CRC"],["Guatemala","Guatemala","GTQ"],["Honduras","Honduras","HNL"],["Panamá","Panama","USD"],["Puerto Rico","Puerto Rico","USD"],["República Dominicana","Dominican Republic","DOP"],["Uruguay","Uruguay","UYU"],["El Salvador","El Salvador","USD"],["Nicaragua","Nicaragua","NIO"],["Paraguay","Paraguay","PYG"],["Reino Unido","United Kingdom","GBP"],["Otro país (escribir moneda)","Other country","" ]];
 $("pais").innerHTML=PAISES.map(function(p,i){return '<option value="'+i+'">'+p[0]+'</option>'}).join("");
 $("pais").value="4";
 $("pais").addEventListener("change",function(){var p=PAISES[$("pais").value];if(p[2]){$("mon").value=p[2];fill()}});
